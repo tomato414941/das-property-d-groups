@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Non-Cyclic Property-D Finite Group Orders (Das Problem 7.1)
+  description: >-
+    Lean 4.35.0 formalization resolving Problem 7.1 of Angsuman Das (arXiv:2611.36043v1,
+    November 2026): a finite group G has property D if any two normal subgroups of G of the same
+    cardinality are equal. Das noted by Lemma 2.1(4) that a necessary condition for the existence
+    of a finite non-cyclic group of order n with property D is the existence of a finite
+    non-nilpotent group of order n, and asked whether this condition is sufficient. The two
+    compared theorems in Challenge.lean establish: (1) das_problem_7_1, proving that for every
+    positive integer n, a finite non-cyclic group of order n with property D exists if and only if
+    a finite non-nilpotent group of order n exists; and (2) hasPropertyD_noncyclic_order_iff,
+    giving the explicit arithmetic characterization via Pazderski's condition (there exist
+    distinct primes p, q | n and 1 <= k <= v_p(n) such that q | p^k - 1). Sufficiency is proved
+    constructively using a finite local chain ring (Galois ring) semidirect product engine
+    G(n) = ((Z/p^r Z x GR(p^m, k)) rtimes C_{q^b}) x C_s; necessity combines Das Lemma 2.1(4)
+    with a self-contained elementary proof of Pazderski's criterion. Marius Tarnauceanu (2005,
+    MR 2360443 / Zbl 1469.20021) earlier studied finite groups without normal subgroups of the
+    same order; because the full text of Tarnauceanu (2005) was not publicly accessible online
+    and was not directly inspected, novelty of the sufficiency construction is stated relative to
+    publicly indexed sources checked on 2026-11-30 and left open globally.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.GR
+  msc2020:
+  - 20D15
+  - 20D30
+  - 20E22
+sources:
+- title: >-
+    Constructive Galois-ring resolution of Das Problem 7.1 (sufficiency of Pazderski's condition
+    for non-cyclic finite groups with property D)
+  type: original-proof
+  relationship: other
+  note: >-
+    Constructive proof of sufficiency: for any n >= 1 satisfying Pazderski's condition with
+    distinct primes p, q | n and k = ord_q(p) <= v_p(n), writing v_p(n) = m k + r (0 <= r < k,
+    m >= 1), v_q(n) = b >= 1, and n = p^a q^b s with gcd(p^a q^b, s) = 1, the group
+    ((Z/p^r Z x GR(p^m, k)) rtimes C_{q^b}) x C_s is finite, non-abelian (hence non-cyclic), of
+    order n, and satisfies property D. Necessity combines Das Lemma 2.1(4) with a self-contained
+    elementary proof of Pazderski's criterion (Pazderski 1959; Pakianathan-Shankar 2000).
+- title: Finite groups with no two normal subgroups of the same order
+  authors:
+  - Angsuman Das
+  year: 2026
+  location: https://arxiv.org/abs/2611.36043v1
+  type: paper
+  relationship: background
+  note: >-
+    Defines property D (Definition 1.1), proves that finite nilpotent property-D groups are cyclic
+    (Lemma 2.1(4)) as well as quotient closure (Lemma 2.1(1)), normal Hall extensions (Theorem 5.1
+    / Remark 5.2), and coprime direct products (Corollary 5.3), and poses Problem 7.1 asking
+    whether the existence of a non-nilpotent group of order n is sufficient for the existence of a
+    non-cyclic property-D group of order n.
+- title: On finite groups without normal subgroups of the same order
+  authors:
+  - Marius Tarnauceanu
+  year: 2005
+  location: https://zbmath.org/1469.20021
+  type: paper
+  relationship: background
+  note: >-
+    Published in Memoriile Sectiilor Stiintifice ale Academiei Romane, Tome XXVIII (2005),
+    17-20 (MR 2360443 / 2008i:20023, Zbl 1469.20021). Earlier study of the same class of finite
+    groups without two normal subgroups of the same order. The full text was not publicly
+    accessible online and was not directly inspected during preparation of this package.
+- title: >-
+    Die Ordnungen, zu denen nur Gruppen mit gegebener Eigenschaft gehoeren
+  authors:
+  - Gerhard Pazderski
+  year: 1959
+  type: paper
+  relationship: background
+  note: >-
+    Arch. Math. 10 (1959), 331-343 (also reproved in Pakianathan and Shankar, Nilpotent Numbers,
+    Amer. Math. Monthly 107 (2000), 631-634, Theorem 1). Characterizes positive integers n for
+    which every group of order n is nilpotent as those failing Pazderski's condition.
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/cc1d78124186a4b8260d370ca6a84df3d106f7bf/TruthMines/PropertyD
+  relationship: upstream development
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (which also contains partial
+    results on Problems 7.2 and 7.3) from which this standalone Lean 4.35.0 module-system package
+    for Problem 7.1 was extracted and adapted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of the two compared theorems in Challenge.lean
+    using only standard axioms [propext, Classical.choice, Quot.sound]. Completely settles
+    Das Problem 7.1 (das_problem_7_1 and hasPropertyD_noncyclic_order_iff) for every n >= 1.
+    Does not formalize Problems 7.2 or 7.3 of arXiv:2611.36043v1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 4 Neon
+    - Claude Code
+    framework: Antigravity and Claude Code coding agents
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, independent AI audit, and port to
+      Lean 4.35.0 module syntax under human supervision.
+  notes: >-
+    Initial proof development and Lean 4.33.1 formalization were produced by Antigravity under
+    supervision of tomato414941, independently reviewed by Claude Code for proof and statement
+    alignment against arXiv:2611.36043v1, and ported to standalone Lean 4.35.0 module syntax
+    for Palomar Comparator verification.
+fidelity:
+  divergences: >-
+    HasPropertyD is defined over any [Group G] using Nat.card on subgroups and is intended for
+    [Finite G]; both compared theorems in Challenge.lean explicitly quantify over [Finite G]
+    with Nat.card G = n and n != 0, matching Definition 1.1 and Problem 7.1 of arXiv:2611.36043v1.
+    PazderskiCondition n uses Mathlib's Nat.factorization p for the p-adic valuation v_p(n).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Claude Code independent proof and statement-alignment review
+  - Antigravity standalone packaging and literature audit
+  notes: >-
+    No independent human mathematical peer review has been performed; tomato414941 supervised the
+    workflow as responsible author and maintainer. Independent AI review checked Challenge
+    definitions and quantifiers against arXiv:2611.36043v1 Definition 1.1, Lemma 2.1(4), and
+    Problem 7.1, verified all axioms and zero-sorry status, and documented the uninspected
+    status of Tarnauceanu (2005, MR 2360443).
+alignment:
+  namespace: PropertyD
+  statements:
+  - source: Das Problem 7.1 (arXiv:2611.36043v1, Section 7), equivalence of non-cyclic property-D orders and non-nilpotent orders
+    lean: PropertyD.das_problem_7_1
+    module: Challenge
+    status: proved
+    note: >-
+      Proves that for every positive integer n, there exists a finite non-cyclic group of order n
+      with property D if and only if there exists a finite non-nilpotent group of order n.
+  - source: Explicit arithmetic characterization of non-cyclic property-D orders (Das Problem 7.1 via Pazderski's condition)
+    lean: PropertyD.hasPropertyD_noncyclic_order_iff
+    module: Challenge
+    status: proved
+    note: >-
+      Proves that for every positive integer n, there exists a finite non-cyclic group of order n
+      with property D if and only if PazderskiCondition n holds (there exist distinct primes
+      p, q | n and 1 <= k <= v_p(n) such that q | p^k - 1).
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
