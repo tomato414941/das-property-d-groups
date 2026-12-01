@@ -1,0 +1,26 @@
+{
+  "title": "Non-Cyclic Property-D Finite Group Orders (Das Problem 7.1 in Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization resolving Problem 7.1 of Angsuman Das (arXiv:2611.36043v1): for every positive integer n, there exists a finite non-cyclic group of order n with no two normal subgroups of the same order (property D) if and only if there exists a finite non-nilpotent group of order n, equivalently Pazderski's arithmetic condition holds, using only standard Lean axioms.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "finite groups",
+    "normal subgroups",
+    "property D",
+    "Pazderski condition"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2611.36043",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}
