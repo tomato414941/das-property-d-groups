@@ -27,8 +27,11 @@ The two compared theorems in `comparator.json` are:
 - `PropertyD/Necessity.lean`: self-contained elementary proof of Pazderski's necessity direction (`¬ PazderskiCondition |G| → Group.IsNilpotent G`) via a fixed-point prime-order automorphism lemma and Schmidt–Iwasawa maximal-subgroup counting, combined with `Defs.lean` and `Construction.lean` to prove `problem7_1_tfae`, `das_problem_7_1`, and `hasPropertyD_noncyclic_order_iff`.
 - `comparator.json`: Palomar Comparator configuration.
 - `formalization.yaml`: structured provenance, scope, automation, and review metadata (`version: v0.4`).
+- `PROOF.md`: self-contained mathematical proof note with Lean declaration cross-references.
 
 ## Proof overview
+
+See [PROOF.md](PROOF.md) for a self-contained mathematical exposition of the complete proof.
 
 1. **Necessity (`(1) → (2) → (3)`):** Every finite nilpotent group with property D is cyclic (Das Lemma 2.1(4), proved via uniqueness of maximal subgroups in finite `p`-groups). If `n` fails `PazderskiCondition n`, then every finite group of order `n` is nilpotent (Pazderski 1959; proved here elementarily in `PropertyD/Necessity.lean` without transfer or character theory).
 2. **Sufficiency (`(3) → (1)`):** Given distinct primes `p, q ∣ n` with `k = ord_q(p) ≤ a = v_p(n)` and `b = v_q(n) ≥ 1`, write `a = m k + r` (`0 ≤ r < k`, `m ≥ 1`) and `n = p^a q^b s` with `gcd(p^a q^b, s) = 1`. Using the Galois ring `GR(p^m, k)` with primitive `q`-th root of unity `α` (`∑_{t < q} α^t = 0`), form `H = (ZMod (p^r) × GR(p^m, k)) ⋊ C_{q^b}` where the generator acts as `(u, v) ↦ (u, α v)`. Averaging over the order-`q` orbit projects onto `ZMod (p^r) × {0}`, forcing every invariant subgroup to split as `U × (p^s)` of order `p^{(m-s)k + j}` (`0 ≤ j ≤ r < k`). Uniqueness of Euclidean division by `k` forces distinct orders, and Remark 5.2 + Corollary 5.3 yield `HasPropertyD (H × C_s)`.
